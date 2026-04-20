@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary_Mathematics_P5GH_Mr. Rick_20260421</title>
+  <style>
+    :root{--bg:#f4f8ff;--card:#ffffff;--ink:#1f2d3d;--muted:#5c6b7a;--primary:#2563eb;--accent:#10b981;--line:#cbd5e1;--warn:#92400e;--hint:#fff7ed}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#eef5ff,#fff);color:var(--ink)}
+    header{padding:30px 16px;text-align:center;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff}
+    header h1{margin:8px 0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.3}
+    header p{max-width:1100px;margin:12px auto 0;line-height:1.7}
+    main{max-width:1280px;margin:0 auto;padding:24px 16px 72px}
+    .pill{background:rgba(255,255,255,.16);display:inline-block;padding:6px 12px;border-radius:999px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(31,45,61,.08)}
+    .problem{margin:24px 0}.problem h2{margin:0 0 6px;font-size:1.5rem}.small{color:var(--muted);line-height:1.7}
+    .question{background:#f8fbff;border-radius:16px;padding:14px;border:1px solid #dbeafe;line-height:1.85}
+    .formula-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.formula-box{background:#f8fbff;border:1px dashed #93c5fd;border-radius:16px;padding:14px;text-align:center;font-weight:700}
+    .content-grid{display:grid;grid-template-columns:1.02fr 1.18fr;gap:18px}@media (max-width:960px){.content-grid{grid-template-columns:1fr}}
+    .steps ol{margin:8px 0 0 22px;line-height:1.8}
+    .canvas-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:720px){.canvas-grid{grid-template-columns:1fr}}
+    .canvas-wrap{background:#0f172a;border-radius:18px;padding:10px;color:#fff}.canvas-title{font-weight:700;margin:0 0 8px}
+    canvas{width:100%;height:auto;background:linear-gradient(180deg,#eff6ff,#dbeafe);border-radius:12px;border:1px solid #94a3b8}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.controls button{border:none;border-radius:12px;padding:10px 14px;color:#fff;font-weight:700;cursor:pointer;background:var(--primary)}
+    .controls .secondary{background:#64748b}.controls .accent{background:var(--accent)}
+    .status{font-size:.95rem;line-height:1.55;background:rgba(255,255,255,.1);padding:10px 12px;border-radius:12px;min-height:52px;margin-top:10px}
+    .answer-box{margin-top:14px;background:#fafafa;border:1px solid #e5e7eb;border-radius:16px;padding:14px}.answer-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+    input[type=number]{padding:10px 12px;border-radius:10px;border:1px solid #94a3b8;font-size:1rem;min-width:160px}.feedback{font-weight:700;margin-top:6px}
+    .hint-panel{margin-top:10px;background:var(--hint);border:1px solid #fed7aa;border-radius:12px;padding:12px;display:none}
+    .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;margin:3px 6px 3px 0;font-size:.9rem}
+    footer{text-align:center;color:var(--muted);padding:16px 12px 28px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Primary_Mathematics_P5GH_Mr. Rick_20260421<br>Application of speed (BYOD)<br>速率的應用 (BYOD)</h1>
+</header>
+<main>
+  <section class="card">
+    <h2>Core Formulas | 核心公式</h2>
+    <div class="formula-row">
+      <div class="formula-box">Speed = Distance ÷ Time<br>速度 = 路程 ÷ 時間</div>
+      <div class="formula-box">Distance = Speed × Time<br>路程 = 速度 × 時間</div>
+      <div class="formula-box">Time = Distance ÷ Speed<br>時間 = 路程 ÷ 速度</div>
+    </div>
+  </section>
+  <div id="problems"></div>
+</main>
+<footer>Built for primary students • Story animation + S–T graph • GitHub Pages ready<br>為小學生設計 • 情境動畫 + S–T 圖 • 可直接部署到 GitHub Pages</footer>
+<script>
+const problems = [
+  {
+    id:'q1', enTitle:'Meeting Problem', zhTitle:'相遇問題', unit:'seconds / 秒', answer:500, tolerance:0.01,
+    formulaEN:'Meeting time = Total distance ÷ (Speed A + Speed B)',
+    formulaZH:'相遇時間 = 總距離 ÷（A速度 + B速度）',
+    questionEN:'A and B start at the same time from two places 3000 meters apart and walk toward each other. A walks 5 m/s. B walks 1 m/s. How many seconds later will they meet?',
+    questionZH:'A和B同時從相距3000米的兩地出發，相向而行。A每秒走5米，B每秒走1米。請問A和B會在多少秒後相遇?',
+    howEN:['This is a meeting problem, so the gap gets smaller from both sides.','Add the two speeds to get the closing speed.','Use time = total distance ÷ closing speed.','On the S–T graph, the answer is the time coordinate of the intersection.'],
+    howZH:['這是相遇問題，兩邊一起把距離縮短。','先把兩人的速度相加，得到合速度。','用公式：時間 = 總距離 ÷ 合速度。','在 S–T 圖上，答案就是交點的時間座標。'],
+    hintsEN:['For “toward each other”, should the speeds be added or subtracted?','The whole 3000 m gap must be closed.','Watch the moment when the two moving points meet and the two graph lines cross.'],
+    hintsZH:['「相向而行」時，速度要相加還是相減？','要縮短的是整個 3000 米距離。','觀察兩個點相遇、以及兩條線相交的時刻。'],
+    sim:{type:'meeting',distance:3000,aSpeed:5,bSpeed:1,playSeconds:6,tMax:520,sMax:3000}
+  },
+  {
+    id:'q2', enTitle:'Pursuit Problem', zhTitle:'追及問題', unit:'seconds / 秒', answer:10, tolerance:0.01,
+    formulaEN:'Pursuit time = Head-start distance ÷ (Faster speed − Slower speed)',
+    formulaZH:'追上時間 = 先行距離 ÷（快者速度 − 慢者速度）',
+    questionEN:'A runs at 5 m/s. After A runs 150 meters, B starts from the same place and drives at 20 m/s. How many seconds after B starts will B catch A?',
+    questionZH:'A以每秒5米前進。A前進150米後，B從同一地點開車以每秒20米出發追趕。請問B出發後幾秒追上A？',
+    howEN:['First identify A’s head-start distance: 150 m.','Then find how much faster B is than A each second.','Use time = head-start distance ÷ relative speed.','On the S–T graph, B starts later but has the steeper line.'],
+    howZH:['先找出 A 的先行距離：150 米。','再求 B 每秒比 A 多追多少米。','用公式：時間 = 先行距離 ÷ 相對速度。','在 S–T 圖上，B 雖然較晚開始，但斜率更大。'],
+    hintsEN:['Do not turn 150 m back into time unless you need it for the animation idea.','The useful speed is the difference between 20 and 5.','The answer is the number of seconds after B starts, not after A starts.'],
+    hintsZH:['150 米已經是先行距離，不一定要先換時間。','要用的是 20 和 5 的速度差。','題目問的是 B 出發後幾秒，不是 A 出發後。'],
+    sim:{type:'catch',aSpeed:5,bSpeed:20,headStartDistance:150,playSeconds:8,tMax:18,sMax:260}
+  },
+  {
+    id:'q3', enTitle:'Tunnel Problem', zhTitle:'隧道問題', unit:'seconds / 秒', answer:102, tolerance:0.01,
+    formulaEN:'Total distance = Tunnel length + Train length; Time = Total distance ÷ Speed',
+    formulaZH:'總路程 = 隧道長 + 火車長；時間 = 總路程 ÷ 速度',
+    questionEN:'A train 100 meters long moves at 50 m/s through a 5000-meter tunnel. How many seconds from the front entering the tunnel until the rear fully leaves?',
+    questionZH:'一列長100米的火車，以每秒50米通過5000米長的隧道。從車頭進入隧道到車尾完全離開，共需多少秒？',
+    howEN:['The train is not finished when the front reaches the tunnel exit.','The front must travel tunnel length + train length.','Use time = total distance ÷ speed.','On the S–T graph, the target distance is 5100 m.'],
+    howZH:['不是車頭到達出口就算完成。','車頭要走的距離是隧道長加火車長。','用公式：時間 = 總路程 ÷ 速度。','在 S–T 圖上，目標距離是 5100 米。'],
+    hintsEN:['Ask yourself: when the rear just leaves, where is the front?','So the total distance is bigger than 5000 m.','Use the train speed 50 m/s after finding the full distance.'],
+    hintsZH:['想一想：當車尾剛離開時，車頭在哪裡？','所以總路程會大於 5000 米。','先求總路程，再用 50 m/s 去算時間。'],
+    sim:{type:'tunnel',trainLength:100,tunnelLength:5000,speed:50,playSeconds:10.2,tMax:110,sMax:5200}
+  },
+  {
+    id:'q4', enTitle:'River Current Problem', zhTitle:'水流問題', unit:'hours / 小時', multiAnswer:true, answer1:48, tolerance1:0.01, answer2:6, tolerance2:0.01,
+    formulaEN:'Downstream speed = Boat speed + Current; Upstream speed = Boat speed − Current',
+    formulaZH:'順流速度 = 船速 + 水流速度；逆流速度 = 船速 − 水流速度',
+    questionEN:'A boat moves at 10 km/h in still water. The river current is 2 km/h. It sails downstream for 4 hours from A to B. (a) What is the distance? (b) How many hours to return upstream from B to A?',
+    questionZH:'一艘船在靜水中的速度是每小時10公里，水流速度每小時2公里。它順流由甲到乙用了4小時。(a) 甲乙距離幾公里？(b) 由乙逆流返回甲需要幾小時？',
+    howEN:['Find the downstream speed first.','Use distance = speed × time for part (a).','Then find the upstream speed.','Use time = distance ÷ speed for part (b).'],
+    howZH:['先求順流速度。','第(a)題用：路程 = 速度 × 時間。','再求逆流速度。','第(b)題用：時間 = 路程 ÷ 速度。'],
+    hintsEN:['Part (a): use downstream speed, not still-water speed alone.','Part (b): the distance is the same trip back.','Upstream speed is smaller because the current works against the boat.'],
+    hintsZH:['第(a)題要用順流速度，不只是靜水速度。','第(b)題用的是相同的回程距離。','逆流速度較小，因為水流方向相反。'],
+    answerLabels:{en1:'Part (a): distance from A to B', zh1:'第(a)題：甲到乙的距離', en2:'Part (b): time from B to A upstream', zh2:'第(b)題：乙逆流回甲所需時間'},
+    sim:{type:'river',boatSpeed:10,currentSpeed:2,downTime:4,upTime:6,playSeconds:10,tMax:10,sMax:52}
+  },
+  {
+    id:'q5', enTitle:'Circular Track Problem', zhTitle:'跑道問題', unit:'seconds / 秒', answer:100, tolerance:0.01,
+    formulaEN:'Lap-catching time = One lap distance ÷ (Faster speed − Slower speed)',
+    formulaZH:'領先一圈時間 = 一圈距離 ÷（快者速度 − 慢者速度）',
+    questionEN:'A and B start together from the same point on a 400-meter Sports field running track and run in the same direction. A runs at 8 m/s and B runs at 4 m/s. After how many seconds will A first catch B by one full lap?',
+    questionZH:'A和B在周長400米的運動場跑道上，從同一點同時出發並同向而行。A每秒8米，B每秒4米。請問幾秒後A第一次領先B一整圈？',
+    howEN:['Because they run in the same direction, think about the gap between them.','A must gain 400 m to lead by one full lap.','Use time = one lap distance ÷ relative speed.','On the S–T graph, the vertical gap becomes 400 m at the answer time.'],
+    howZH:['因為他們同向而行，所以要看兩人的距離差。','A 要多跑 400 米，才算領先一整圈。','用公式：時間 = 一圈距離 ÷ 相對速度。','在 S–T 圖上，答案時刻的垂直距離差正好是 400 米。'],
+    hintsEN:['Do not add the speeds here. Use the difference.','A needs to gain one whole lap, which is 400 m.','Look for the moment when the vertical gap between the graph lines reaches 400 m.'],
+    hintsZH:['這題不是速度相加，而是速度相減。','A 要追出的距離是一整圈 400 米。','觀察兩條圖線的垂直距離差何時變成 400 米。'],
+    sim:{type:'track',lap:400,aSpeed:8,bSpeed:4,playSeconds:10,tMax:105,sMax:820}
+  }
+];
+
+const state = {}; const hintIndex = {};
+function fmt(n){ return (Math.round(n*100)/100).toString(); }
+function render(){
+  const root=document.getElementById('problems');
+  root.innerHTML=problems.map((p,i)=>`<section class="card problem" id="${p.id}">
+    <h2>${i+1}. ${p.enTitle} | ${p.zhTitle}</h2>
+    <div class="small"><span class="tag">Formula 公式</span><span class="tag">How to Solve 解題步驟</span><span class="tag">Playable Animation 可播放動畫</span><span class="tag">S–T Graph S–T 圖</span><span class="tag">Answer Box 作答框</span></div>
+    <div class="content-grid" style="margin-top:12px;">
+      <div>
+        <div class="question">
+          <b>EN:</b> ${p.questionEN}<br><b>中:</b> ${p.questionZH}
+        </div>
+        <div class="question" style="margin-top:12px;">
+          <b>Formula:</b> ${p.formulaEN}<br><b>公式：</b>${p.formulaZH}
+        </div>
+        <div class="question steps" style="margin-top:12px;">
+          <b>How to solve | 解題思路</b>
+          <ol>${p.howEN.map((s,idx)=>`<li>${s}<br>${p.howZH[idx]}</li>`).join('')}</ol>
+        </div>
+        <div class="answer-box">
+          ${p.multiAnswer ? `
+            <div><b>${p.answerLabels.en1}</b><br><b>${p.answerLabels.zh1}</b></div>
+            <div class="answer-row"><input type="number" id="${p.id}-a1" step="any" placeholder="Enter answer 輸入答案" /> <span>km / 公里</span></div>
+            <div><b>${p.answerLabels.en2}</b><br><b>${p.answerLabels.zh2}</b></div>
+            <div class="answer-row"><input type="number" id="${p.id}-a2" step="any" placeholder="Enter answer 輸入答案" /> <span>${p.unit}</span></div>` : `
+            <div><b>Your answer | 你的答案</b></div>
+            <div class="answer-row"><input type="number" id="${p.id}-ans" step="any" placeholder="Enter answer 輸入答案" /> <span>${p.unit}</span></div>`}
+          <div class="controls"><button class="accent" onclick="checkAnswer('${p.id}')">Check Answer 檢查答案</button><button class="secondary" onclick="showHint('${p.id}')">Get Hint 提示</button></div>
+          <div class="feedback" id="${p.id}-feedback"></div>
+          <div class="hint-panel" id="${p.id}-hint"></div>
+        </div>
+      </div>
+      <div>
+        <div class="canvas-grid">
+          <div class="canvas-wrap">
+            <div class="canvas-title">Story Animation | 情境動畫</div>
+            <canvas id="${p.id}-scene" width="520" height="280"></canvas>
+          </div>
+          <div class="canvas-wrap">
+            <div class="canvas-title">S–T Graph Animation | S–T 圖動畫</div>
+            <canvas id="${p.id}-graph" width="520" height="280"></canvas>
+          </div>
+        </div>
+        <div class="controls"><button onclick="playAnim('${p.id}')">Play 播放</button><button class="secondary" onclick="pauseAnim('${p.id}')">Pause 暫停</button><button class="secondary" onclick="resetAnim('${p.id}')">Reset 重設</button></div>
+        <div class="status" id="${p.id}-status"></div>
+      </div>
+    </div>
+  </section>`).join('');
+}
+function init(){ render(); problems.forEach(p=>{ state[p.id]={problem:p,t:0,running:false,lastTs:0,raf:null}; hintIndex[p.id]=0; draw(p.id); }); }
+function setStatus(id,txt){ document.getElementById(id+'-status').innerHTML=txt; }
+function playAnim(id){ const s=state[id]; if(s.running) return; s.running=true; s.lastTs=0; const step=(ts)=>{ if(!s.running) return; if(!s.lastTs) s.lastTs=ts; const dt=(ts-s.lastTs)/1000; s.lastTs=ts; const totalMath=mathDuration(s.problem), playSec=s.problem.sim.playSeconds||8; s.t=Math.min(totalMath, s.t + dt*totalMath/playSec); draw(id); if(s.t<totalMath){ s.raf=requestAnimationFrame(step); } else { s.running=false; draw(id); } }; s.raf=requestAnimationFrame(step); }
+function pauseAnim(id){ const s=state[id]; s.running=false; if(s.raf) cancelAnimationFrame(s.raf); }
+function resetAnim(id){ pauseAnim(id); state[id].t=0; draw(id); }
+function mathDuration(p){ const sim=p.sim; if(sim.type==='meeting') return sim.distance/(sim.aSpeed+sim.bSpeed); if(sim.type==='catch') return sim.headStartDistance/(sim.bSpeed-sim.aSpeed); if(sim.type==='tunnel') return (sim.tunnelLength+sim.trainLength)/sim.speed; if(sim.type==='river') return sim.downTime+sim.upTime; if(sim.type==='track') return sim.lap/(sim.aSpeed-sim.bSpeed); return sim.tMax; }
+function checkAnswer(id){ const p=state[id].problem, fb=document.getElementById(id+'-feedback'); if(p.multiAnswer){ const a1=parseFloat(document.getElementById(id+'-a1').value), a2=parseFloat(document.getElementById(id+'-a2').value); const ok1=Math.abs(a1-p.answer1)<=p.tolerance1, ok2=Math.abs(a2-p.answer2)<=p.tolerance2; fb.innerHTML = ok1&&ok2 ? 'Great job! Both parts are correct. / 很好！兩部分都正確。' : (ok1||ok2 ? 'One part is correct. Use a hint for the other part. / 其中一部分正確，另一部分可再看提示。' : 'Not yet. Try a hint and watch the animations again. / 還未正確，先看提示並再觀察動畫。'); fb.style.color = ok1&&ok2 ? '#166534' : '#b45309'; }
+  else { const v=parseFloat(document.getElementById(id+'-ans').value); const ok=Math.abs(v-p.answer)<=p.tolerance; fb.innerHTML = ok ? 'Correct! Well done. / 正確！做得好。' : 'Not yet. Try a hint and watch where the graph shows the key moment. / 還未正確，可先看提示，再觀察圖像中的關鍵時刻。'; fb.style.color = ok ? '#166534' : '#b45309'; } }
+function showHint(id){ const p=state[id].problem, box=document.getElementById(id+'-hint'); const idx=hintIndex[id]; box.style.display='block'; box.innerHTML=`<b>Hint ${idx+1}:</b> ${p.hintsEN[idx]}<br><b>提示 ${idx+1}：</b>${p.hintsZH[idx]}`; if(hintIndex[id] < p.hintsEN.length-1) hintIndex[id]++; }
+function draw(id){ const s=state[id], p=s.problem; drawScene(id,s.t,p); drawGraph(id,s.t,p); }
+function sceneCtx(id){ return document.getElementById(id+'-scene').getContext('2d'); }
+function graphCtx(id){ return document.getElementById(id+'-graph').getContext('2d'); }
+function drawScene(id,t,p){ const ctx=sceneCtx(id), c=ctx.canvas; ctx.clearRect(0,0,c.width,c.height); if(p.sim.type==='meeting') drawMeetingScene(ctx,c,t,p); if(p.sim.type==='catch') drawCatchScene(ctx,c,t,p); if(p.sim.type==='tunnel') drawTunnelScene(ctx,c,t,p); if(p.sim.type==='river') drawRiverScene(ctx,c,t,p); if(p.sim.type==='track') drawTrackScene(ctx,c,t,p); }
+function drawMeetingScene(ctx,c,t,p){ const sim=p.sim, done=mathDuration(p), cur=Math.min(t,done); ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,c.width,c.height); const y=175,left=50,right=c.width-50; ctx.strokeStyle='#475569'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(right,y); ctx.stroke(); const ax=left+(right-left)*(sim.aSpeed*cur/sim.distance); const bx=right-(right-left)*(sim.bSpeed*cur/sim.distance); drawPerson(ctx,ax,y,'#ef4444','A'); drawPerson(ctx,bx,y,'#3b82f6','B'); ctx.fillStyle='#0f172a'; ctx.fillText('3000 m total / 總距離3000米',190,36); setStatus(p.id, cur>=done ? 'They meet. / 他們相遇。' : `Time: ${fmt(cur)} s / 時間：${fmt(cur)} 秒`); }
+function drawCatchScene(ctx,c,t,p){ const sim=p.sim, done=mathDuration(p), cur=Math.min(t,done), maxD=220; ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,c.width,c.height); const y=175,left=50,right=c.width-40; ctx.strokeStyle='#475569'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(right,y); ctx.stroke(); const aDist=sim.headStartDistance+sim.aSpeed*cur, bDist=sim.bSpeed*cur; const scale=(right-left)/maxD; drawPerson(ctx,left+aDist*scale,y,'#ef4444','A'); drawCar(ctx,left+bDist*scale,y-6,'#3b82f6','B'); ctx.fillStyle='#0f172a'; ctx.fillText('Head start = 150 m / 先行距離 = 150 米',160,36); setStatus(p.id, cur>=done ? 'B catches A. / B追上A。' : `Time after B starts: ${fmt(cur)} s / B出發後：${fmt(cur)} 秒`); }
+function drawTunnelScene(ctx,c,t,p){ const sim=p.sim, done=mathDuration(p), cur=Math.min(t,done), progress=sim.speed*cur; ctx.fillStyle='#e0f2fe'; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle='#a3a3a3'; ctx.fillRect(70,205,380,28); ctx.fillStyle='#334155'; ctx.fillRect(100,118,300,115); ctx.clearRect(118,145,264,60); ctx.fillStyle='#0f172a'; ctx.fillText('Tunnel 隧道',224,108); const scale=300/(sim.tunnelLength+sim.trainLength), trainPx=Math.max(24,sim.trainLength*scale), nose=118+progress*scale; ctx.fillStyle='#ef4444'; ctx.fillRect(nose-trainPx,170,trainPx,24); ctx.fillStyle='#1f2937'; ctx.fillRect(nose-trainPx+6,174,16,16); setStatus(p.id, cur>=done ? 'The rear fully leaves the tunnel. / 車尾完全離開隧道。' : `Time: ${fmt(cur)} s / 時間：${fmt(cur)} 秒`); }
+function drawRiverScene(ctx,c,t,p){ const sim=p.sim, total=mathDuration(p), cur=Math.min(t,total); ctx.fillStyle='#dbeafe'; ctx.fillRect(0,0,c.width,c.height); for(let i=0;i<8;i++){ ctx.beginPath(); ctx.strokeStyle='rgba(37,99,235,0.25)'; const yy=58+i*24; ctx.moveTo(0,yy); for(let x=0;x<c.width;x+=16){ ctx.lineTo(x,yy+Math.sin(x/28+cur*1.5+i)*4); } ctx.stroke(); }
+    const ax=70,bx=450,y=170; ctx.fillStyle='#166534'; ctx.fillRect(35,118,40,110); ctx.fillRect(450,118,35,110); ctx.fillStyle='#0f172a'; ctx.fillText('A 甲',40,112); ctx.fillText('B 乙',454,112);
+    const phase = cur<=sim.downTime ? 'down':'up'; const boatX = phase==='down' ? ax+(bx-ax)*(cur/sim.downTime) : bx-(bx-ax)*((cur-sim.downTime)/sim.upTime); ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.moveTo(boatX,y); ctx.lineTo(boatX-22,y+12); ctx.lineTo(boatX+22,y+12); ctx.closePath(); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillRect(boatX-4,y-14,8,14); ctx.fillStyle='#0f172a'; ctx.fillText(phase==='down'?'Downstream 順流':'Upstream 逆流',180,32); setStatus(p.id, phase==='down' ? `Downstream: ${fmt(cur)} h / 順流：${fmt(cur)} 小時` : `Upstream: ${fmt(cur-sim.downTime)} h / 逆流：${fmt(cur-sim.downTime)} 小時`); }
+function drawTrackScene(ctx,c,t,p){ const sim=p.sim, done=mathDuration(p), cur=Math.min(t,done); ctx.fillStyle='#ecfeff'; ctx.fillRect(0,0,c.width,c.height); const cx=260,cy=155,r=95; ctx.strokeStyle='#64748b'; ctx.lineWidth=28; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=18; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); const angA=-Math.PI/2 + (cur*sim.aSpeed/sim.lap)*Math.PI*2; const angB=-Math.PI/2 + (cur*sim.bSpeed/sim.lap)*Math.PI*2; const ax=cx+Math.cos(angA)*r, ay=cy+Math.sin(angA)*r; const bx=cx+Math.cos(angB)*(r-18), by=cy+Math.sin(angB)*(r-18); drawRunner(ctx,ax,ay,'#ef4444','A'); drawRunner(ctx,bx,by,'#3b82f6','B'); setStatus(p.id, cur>=done ? 'A leads by one full lap. / A領先一整圈。' : `Time: ${fmt(cur)} s / 時間：${fmt(cur)} 秒`); }
+function drawPerson(ctx,x,y,color,label){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y-18,8,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x,y-10); ctx.lineTo(x,y+10); ctx.moveTo(x,y-2); ctx.lineTo(x-10,y+8); ctx.moveTo(x,y-2); ctx.lineTo(x+10,y+8); ctx.moveTo(x,y+10); ctx.lineTo(x-10,y+22); ctx.moveTo(x,y+10); ctx.lineTo(x+10,y+22); ctx.stroke(); ctx.fillStyle='#0f172a'; ctx.fillText(label,x-4,y-28); }
+function drawRunner(ctx,x,y,color,label){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y-10,6,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,y-4); ctx.lineTo(x,y+10); ctx.moveTo(x,y); ctx.lineTo(x+10,y-4); ctx.moveTo(x,y); ctx.lineTo(x-8,y+8); ctx.moveTo(x,y+10); ctx.lineTo(x+10,y+18); ctx.moveTo(x,y+10); ctx.lineTo(x-8,y+20); ctx.stroke(); ctx.fillStyle='#0f172a'; ctx.fillText(label,x-4,y-18); }
+function drawCar(ctx,x,y,color,label){ ctx.fillStyle=color; ctx.fillRect(x-18,y-8,36,14); ctx.fillRect(x-10,y-16,18,10); ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(x-10,y+8,5,0,Math.PI*2); ctx.arc(x+10,y+8,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#0f172a'; ctx.fillText(label,x-4,y-22); }
+function drawGraph(id,t,p){ const ctx=graphCtx(id), c=ctx.canvas, pad={l:56,r:16,t:22,b:40}; ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#f8fbff'; ctx.fillRect(0,0,c.width,c.height); const W=c.width-pad.l-pad.r, H=c.height-pad.t-pad.b; ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1; for(let i=0;i<=5;i++){ const y=pad.t+H*i/5; ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(c.width-pad.r,y); ctx.stroke(); const x=pad.l+W*i/5; ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,c.height-pad.b); ctx.stroke(); }
+  ctx.strokeStyle='#0f172a'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,c.height-pad.b); ctx.lineTo(c.width-pad.r,c.height-pad.b); ctx.stroke();
+  const sim=p.sim, tMax=sim.tMax, sMax=sim.sMax, xOf=tt=>pad.l+(tt/tMax)*W, yOf=ss=>c.height-pad.b-(ss/sMax)*H;
+  ctx.fillStyle='#0f172a'; ctx.font='13px Arial'; ctx.fillText('t',c.width-pad.r-4,c.height-pad.b+18); ctx.fillText('s',pad.l-18,pad.t-4);
+  for(let i=0;i<=5;i++){ const tt=tMax*i/5, ss=sMax*i/5; ctx.fillText(fmt(tt),xOf(tt)-8,c.height-pad.b+16); ctx.fillText(fmt(ss),12,yOf(ss)+4); }
+  if(sim.type==='meeting') drawMeetingGraph(ctx,t,p,xOf,yOf); if(sim.type==='catch') drawCatchGraph(ctx,t,p,xOf,yOf); if(sim.type==='tunnel') drawTunnelGraph(ctx,t,p,xOf,yOf); if(sim.type==='river') drawRiverGraph(ctx,t,p,xOf,yOf); if(sim.type==='track') drawTrackGraph(ctx,t,p,xOf,yOf);
+}
+function plot(ctx,pts,color){ ctx.strokeStyle=color; ctx.lineWidth=3; ctx.beginPath(); pts.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1])); ctx.stroke(); }
+function dot(ctx,x,y,color,label){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#0f172a'; ctx.fillText(label,x+8,y-8); }
+function drawMeetingGraph(ctx,t,p,xOf,yOf){ const sim=p.sim, cur=Math.min(t,mathDuration(p)), sA=sim.aSpeed*cur, sB=sim.distance-sim.bSpeed*cur; plot(ctx,[[xOf(0),yOf(0)],[xOf(cur),yOf(sA)]],'#ef4444'); plot(ctx,[[xOf(0),yOf(sim.distance)],[xOf(cur),yOf(sB)]],'#3b82f6'); dot(ctx,xOf(cur),yOf(sA),'#ef4444','A'); dot(ctx,xOf(cur),yOf(sB),'#3b82f6','B'); }
+function drawCatchGraph(ctx,t,p,xOf,yOf){ const sim=p.sim, cur=Math.min(t,mathDuration(p)), sA=sim.headStartDistance+sim.aSpeed*cur, sB=sim.bSpeed*cur; plot(ctx,[[xOf(0),yOf(sim.headStartDistance)],[xOf(cur),yOf(sA)]],'#ef4444'); plot(ctx,[[xOf(0),yOf(0)],[xOf(cur),yOf(sB)]],'#3b82f6'); dot(ctx,xOf(cur),yOf(sA),'#ef4444','A'); dot(ctx,xOf(cur),yOf(sB),'#3b82f6','B'); }
+function drawTunnelGraph(ctx,t,p,xOf,yOf){ const sim=p.sim, cur=Math.min(t,mathDuration(p)), s=sim.speed*cur; plot(ctx,[[xOf(0),yOf(0)],[xOf(cur),yOf(s)]],'#ef4444'); dot(ctx,xOf(cur),yOf(s),'#ef4444','front'); ctx.fillStyle='#0f172a'; ctx.fillText('target = tunnel + train / 目標 = 隧道 + 火車',138,18); }
+function drawRiverGraph(ctx,t,p,xOf,yOf){ const sim=p.sim, cur=Math.min(t,mathDuration(p)); const dSpeed=sim.boatSpeed+sim.currentSpeed, uSpeed=sim.boatSpeed-sim.currentSpeed; const down=Math.min(cur,sim.downTime), downDist=dSpeed*down; plot(ctx,[[xOf(0),yOf(0)],[xOf(down),yOf(downDist)]],'#f59e0b'); dot(ctx,xOf(down),yOf(downDist),'#f59e0b','down'); if(cur>sim.downTime){ const up=Math.min(cur-sim.downTime,sim.upTime), upDist=downDist-uSpeed*up; plot(ctx,[[xOf(sim.downTime),yOf(dSpeed*sim.downTime)],[xOf(sim.downTime+up),yOf(upDist)]],'#3b82f6'); dot(ctx,xOf(sim.downTime+up),yOf(upDist),'#3b82f6','up'); } }
+function drawTrackGraph(ctx,t,p,xOf,yOf){ const sim=p.sim, cur=Math.min(t,mathDuration(p)), sA=sim.aSpeed*cur, sB=sim.bSpeed*cur; plot(ctx,[[xOf(0),yOf(0)],[xOf(cur),yOf(sA)]],'#ef4444'); plot(ctx,[[xOf(0),yOf(0)],[xOf(cur),yOf(sB)]],'#3b82f6'); dot(ctx,xOf(cur),yOf(sA),'#ef4444','A'); dot(ctx,xOf(cur),yOf(sB),'#3b82f6','B'); ctx.fillStyle='#0f172a'; ctx.fillText('vertical gap = 400 m / 垂直距離差 = 400 米',146,18); }
+init();
+</script>
+</body>
+</html>
